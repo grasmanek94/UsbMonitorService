@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "UsbMonitor": {
+      "commandName": "Project",
+      "commandLineArgs": "--console"
+    }
+  }
+}
