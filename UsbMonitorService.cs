@@ -45,7 +45,7 @@ namespace UsbMonitor
 
             if(EventIdDeviceOffsets != null && EventIdDeviceOffsets.TryGetValue(instance_id, out var offset))
             {
-                Logger.LogInfo(Program.CustomEventIdStart + (EventIdCount_CM_Notification_Action * offset) + (int)action, $"{instance_id}");
+                Logger.Log(System.Diagnostics.EventLogEntryType.Information, Program.CustomEventIdStart + (EventIdCount_CM_Notification_Action * offset) + (int)action, $"{instance_id}");
             }
 
             return Win32Error.ERROR_SUCCESS;

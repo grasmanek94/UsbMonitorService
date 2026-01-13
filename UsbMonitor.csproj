@@ -8,6 +8,7 @@
     <Nullable>enable</Nullable>
     <StartupObject>UsbMonitor.Program</StartupObject>
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+	 <UseWindowsForms>true</UseWindowsForms>
   </PropertyGroup>
 
   <ItemGroup>

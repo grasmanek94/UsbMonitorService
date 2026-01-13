@@ -6,18 +6,12 @@ namespace UsbMonitor
     {
         static public void Log(EventLogEntryType event_type, int event_id, string msg)
         {
-            int base_event_id = Program.BaseEventIdInfo;
             if (event_type == EventLogEntryType.Error)
             {
-                base_event_id = Program.BaseEventIdError;
                 Console.Error.WriteLine($"[{event_type.ToString()}:{event_id}] {msg}");
             }
             else
             {
-                if (event_type == EventLogEntryType.Warning)
-                {
-                    base_event_id = Program.BaseEventIdWarning;
-                }
                 Console.WriteLine($"[{event_type.ToString()}:{event_id}] {msg}");
             }
 
@@ -30,7 +24,7 @@ namespace UsbMonitor
                         EventLog.CreateEventSource(Program.ServiceName, "Application");
                     }
 
-                    EventLog.WriteEntry(Program.ServiceName, msg, event_type, base_event_id + event_id);
+                    EventLog.WriteEntry(Program.ServiceName, msg, event_type, event_id);
                 }
                 catch { /* ignore */ }
             }
@@ -38,17 +32,17 @@ namespace UsbMonitor
 
         static public void LogInfo(int event_id, string msg)
         {
-            Log(EventLogEntryType.Information, event_id, msg);
+            Log(EventLogEntryType.Information, Program.BaseEventIdInfo + event_id, msg);
         }
 
         static public void LogWarning(int event_id, string msg)
         {
-            Log(EventLogEntryType.Warning, event_id, msg);
+            Log(EventLogEntryType.Warning, Program.BaseEventIdWarning + event_id, msg);
         }
 
         static public void LogError(int event_id, string msg)
         {
-            Log(EventLogEntryType.Error, event_id, msg);
+            Log(EventLogEntryType.Error, Program.BaseEventIdError + event_id, msg);
         }
     }
 }

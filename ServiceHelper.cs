@@ -50,6 +50,29 @@ namespace UsbMonitor
             finally { Win32.CloseServiceHandle(scm); }
         }
 
+        public static bool IsInstalled(string serviceName)
+        {
+            IntPtr scm = Win32.OpenSCManager(null, null, Win32.SCM_ACCESS.SC_MANAGER_CONNECT);
+            if (scm == IntPtr.Zero)
+            {
+                return false;
+            }
+
+            try
+            {
+                IntPtr service = Win32.OpenService(scm, serviceName, Win32.SERVICE_ACCESS.SERVICE_QUERY_CONFIG);
+                if (service == IntPtr.Zero)
+                {
+                    return false;
+                }
+
+                Win32.CloseServiceHandle(service);
+
+                return true;
+            }
+            finally { Win32.CloseServiceHandle(scm); }
+        }
+
         private static int Error(string msg) { Console.Error.WriteLine("[ERR] " + msg); return 2; }
     }
 }
